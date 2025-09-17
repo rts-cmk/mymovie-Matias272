@@ -1,13 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Links(Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap"
+        rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap"
+        rel="stylesheet">
+    <!-- Link -->
+     <script src="js/secretStuff.js" defer></script>
+    <script src="js/index.js" defer></script>
     <link rel="stylesheet" href="css/global.css">
-    
-    <title>Document</title>
+
+    <title>TMDB</title>
 </head>
+
 <body>
-    
+    <div class="page-wrapper">
+        <!-- header -->
+        <header>
+            <div class="header-wrapper">
+                <button>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-text-align-end-icon lucide-text-align-end">
+                        <path d="M21 5H3" />
+                        <path d="M21 12H9" />
+                        <path d="M21 19H7" />
+                    </svg>
+                </button>
+                <h1 class="section-titles">MyMovies</h1>
+                <button>ooo</button>
+            </div>
+        </header>
+        <!-- main -->
+        <main>
+            <section class="now-showing-sec">
+                <div class="index-sec-top">
+                    <h2 class="section-titles">Now showing</h2>
+                    <button id="seeMoreBtn">See more</button>
+                </div>
+                <!-- ul -->
+                <ul id="nowShowingUl"></ul>
+            </section>
+            <section class="popular-sec">
+                <div class="index-sec-top">
+                    <h2 class="section-titles">Popular</h2>
+                    <button id="seeMoreBtn">See more</button>
+                </div>
+                <!-- ul -->
+                <ul id="popularUl"></ul>
+            </section>
+        </main>
+        <!-- footer -->
+        <footer>
+
+        </footer>
+    </div>
 </body>
+
 </html>
