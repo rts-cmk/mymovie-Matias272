@@ -3,8 +3,12 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-        font-family: "Mulish", serif;
+    font-family: "Mulish", serif;
 
+}
+
+ul {
+    margin: 0;
 }
 
 a {
@@ -19,6 +23,8 @@ button {
 
 
 /* --- General Styling ---*/
+/*toggle switch*/
+
 .index-sec-top {
     display: flex;
     justify-content: space-between;
@@ -37,12 +43,20 @@ button {
     --secondary-color: #AAA9B1;
 }
 
+.genresUl {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
 .genre {
+    text-transform: uppercase;
     font-size: 8px;
     background-color: #DBE3FF;
     color: #88A4E8;
     border-radius: 15px;
-    padding: 5px 15px;
+    padding: 4px 7px;
 }
 
 .movie-rating {
@@ -50,7 +64,7 @@ button {
     display: flex;
     justify-content: start;
     align-items: center;
-    gap: 5px;
+    gap: 3px;
     color: var(--secondary-color);
 }
 
@@ -73,6 +87,13 @@ button {
     border: 1px solid var(--secondary-color);
 }
 
+.movie-runtime {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+}
+
 /* ------------------------------ Home Page --------------------------------------- */
 /* --- Header --- */
 .header-wrapper {
@@ -82,6 +103,59 @@ button {
     align-items: center;
     margin-bottom: 50px;
 }
+
+/*Toggle switch*/
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 35px;
+    height: 18px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.3s;
+    border-radius: 28px;
+}
+
+/* The circle inside */
+.slider::before {
+    position: absolute;
+    content: "";
+    height: 12px;
+    width: 12px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+/* Checked state */
+.switch input:checked+.slider {
+    background-color: white;
+}
+
+.switch input:checked+.slider::before {
+    background-color: black;
+}
+
+.switch input:checked+.slider::before {
+    transform: translateX(18px);
+}
+
 
 /* --- Now showing films --- */
 .now-showing-sec {
@@ -104,23 +178,24 @@ button {
 }
 
 #nowShowingUl::-webkit-scrollbar-track {
-    border-radius: 10px;
+    border-radius: 20px;
     background-color: var(--secondary-color);
 }
 
 #nowShowingUl::-webkit-scrollbar-thumb {
     background-color: var(--primary-color);
-    border-radius: 10px;
+    border-radius: 20px;
 }
+
 #nowShowingUl::-webkit-scrollbar-thumb:hover {
     background-color: rgb(45, 52, 120);
     cursor: pointer;
 }
+
 @media screen and (max-width: 500px) {
     #nowShowingUl::-webkit-scrollbar {
-    height: 0;
-    width: 0;
-}
+        display: none;
+    }
 }
 
 .nowShowingCard {
@@ -150,38 +225,81 @@ button {
 }
 
 .nowShowingCardText {
-    height: 90px;
+    height: 80px;
     display: flex;
     justify-content: space-between;
     flex-direction: column;
-    gap: 5px;
     margin-bottom: 15px;
+    gap: 5px;
 }
 
 /* --- Popular films --- */
 .popular-sec {
     margin-bottom: 30px;
 }
+
 #popularUl {
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: 20px;
+    margin-bottom: 50px;
 }
+
 .popularCard {
     display: flex;
     gap: 15px;
 }
+
 .popularCardImg {
+    border-radius: 10px;
+}
+
+.popularCardImg img {
     width: 85px;
     border-radius: 10px;
 }
-.popularCardImg img {
-    width: 100%;
-    border-radius: 10px;
-}
-.popularGenresUl {
-    list-style: none;
+
+/**/
+.popularCardText {
     display: flex;
-    flex-wrap: wrap; 
+    flex-direction: column;
     gap: 10px;
+}
+
+.popular-titles {
+    max-width: 180px;
+}
+
+
+/* --- Controls --- */
+.controls {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translate(-50%, 25%);
+    background-color: white;
+    box-shadow: 2px 2px 10px gray;
+    max-width: 768px;
+    width: 100%;
+}
+
+.controlsUl {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 25px;
+    padding: 10px 0 30px 0;
+    list-style: none;
+}
+
+.controlsUl {
+    width: 100%;
+    height: 100%;
+}
+.controlsUl li {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 25px;
+    height: 25px;
 }
