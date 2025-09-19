@@ -5,7 +5,7 @@ const imgUrl = `https://image.tmdb.org/t/p/w500`
 
 
 
-// Fetching 
+// Fetchig data from the API
 fetch("https://api.themoviedb.org/3/movie/now_playing", {
     headers: {
         accept: "application/json",
@@ -17,7 +17,7 @@ fetch("https://api.themoviedb.org/3/movie/now_playing", {
 
         displayMoviesNowShowing(moviesNowShowing)
     })
-//
+
 fetch("https://api.themoviedb.org/3/movie/popular", {
     headers: {
         accept: "application/json",
@@ -29,11 +29,11 @@ fetch("https://api.themoviedb.org/3/movie/popular", {
         displayMoviesPopular(moviesPopular)
     })
 
-// Display Functions
+// function to display now showing movies
 function displayMoviesNowShowing(moviesNowShowing) {
     moviesNowShowing.results.map(movie => {
         let movieCard = /*html*/`
-        <a href="details.html?id=${movie.id}">
+        <a href="/html/details.html?id=${movie.id}">
         <figure class="nowShowingCard">
             <div class="nowShowingImg"><img src="${imgUrl + movie.poster_path}" alt="${movie.title}"></div>
             <figcaption class="nowShowingCardText">
@@ -48,13 +48,15 @@ function displayMoviesNowShowing(moviesNowShowing) {
         nowShowingUl.insertAdjacentHTML("beforeend", movieCard)
     }).join("")
 }
-
+// function to convert minutes to hours and minutes
 function minutesToHours(minutes) {
   const hours = Math.floor(minutes / 60);
   const mins = minutes % 60;
   return `${hours}h ${mins}m`;
 }
 
+
+// function to display popular movies some details
 function displayMoviesPopular(moviesPopular) {
 
     moviesPopular.results.map(movieId => {
@@ -67,15 +69,14 @@ function displayMoviesPopular(moviesPopular) {
         })
             .then(res => res.json())
             .then(movie => {
-                console.log(movie);
 
     let movieCard = /*html*/`
         <figure class="popularCard">
-            <a href="details.html?id=${movie.id}" class="popularCardImg">
+            <a href="/html/details.html?id=${movie.id}" class="popularCardImg">
                 <img src="${imgUrl + movie.poster_path}" alt="">
             </a>
             <figcaption class="popularCardText">
-                <a href="details.html?id=${movie.id}"><h3 class="card-titles popular-titles">${movie.title}</h3></a>
+                <a href="/html/details.html?id=${movie.id}"><h3 class="card-titles popular-titles">${movie.title}</h3></a>
                 <p class="movie-rating">
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M6 9.5L2.47329 11.3541L3.14683 7.42705L0.293661 4.6459L4.23664 4.07295L6 0.5L7.76336 4.07295L11.7063 4.6459L8.85317 7.42705L9.52671 11.3541L6 9.5Z" fill="#FFC319"/></svg>
                 ${movie.vote_average.toFixed(1)}/10 IMDb</p>

@@ -20,7 +20,7 @@ body.dark-mode .iconsDarkMode path{
 }
 /**/
 body.dark-mode #nowShowingUl::-webkit-scrollbar-thumb {
-    background-color: #ff7899
+    background-color: #34fff1
 }
 .controls {
     transition: background-color 0.4s ease-in;
@@ -28,4 +28,6 @@ body.dark-mode #nowShowingUl::-webkit-scrollbar-thumb {
 }
 body.dark-mode .controls {
     background-color: black;
+    box-shadow: 0 -5px 10px rgba(255, 255, 255, 0.196);
+
 }
